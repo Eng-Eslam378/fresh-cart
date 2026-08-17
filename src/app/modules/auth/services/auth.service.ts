@@ -13,22 +13,22 @@ export class AuthService {
 
   constructor(private http: HttpClient ,private router: Router) { }
   register(data: any): Observable<any> {
-    return this.http.post(environment.apiUrl + 'auth/signup', data)
+    return this.http.post(environment.apiUrl + '/auth/signup', data)
   } 
   login(data: any): Observable<any> {
-    return this.http.post(environment.apiUrl + 'auth/signin', data)
+    return this.http.post(environment.apiUrl + '/auth/signin', data)
   }
 
   forgotPassword(email: string): Observable<any> {
-    return this.http.post(environment.apiUrl + 'auth/forgotPasswords', { email })
+    return this.http.post(environment.apiUrl + '/auth/forgotPasswords', { email })
   }
 
   verifyResetCode(resetCode: string): Observable<any> {
-    return this.http.post(environment.apiUrl + 'auth/verifyResetCode', { resetCode })
+    return this.http.post(environment.apiUrl + '/auth/verifyResetCode', { resetCode })
   }
 
   resetPassword(newPassword: string): Observable<any> {
-    return this.http.put(environment.apiUrl + 'users/changeMyPassword', { password: newPassword, rePassword: newPassword })
+    return this.http.put(environment.apiUrl + '/users/changeMyPassword', { password: newPassword, rePassword: newPassword })
   }
 
   decodeToken(){

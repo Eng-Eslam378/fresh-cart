@@ -1,0 +1,122 @@
+<div class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-screen-xl mx-auto px-4 py-3">
+
+    <!-- Top Row: Logo + Cart (mobile) + Hamburger -->
+    <div class="flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="/">
+        <img src="/images/freshcart-logo.svg" alt="FreshCart" class="h-8">
+      </a>
+
+      <!-- Mobile: cart icon + hamburger -->
+      <div class="flex items-center gap-4 md:hidden">
+        @if (authType == 'user') {
+          <a routerLink="/cart" routerLinkActive="text-green-500" class="relative text-gray-700 hover:text-green-700">
+            <i class="fa-solid fa-cart-shopping text-xl"></i>
+            @if ((cartCount$ | async)! > 0) {
+              <span class="absolute -top-2 -right-3 bg-green-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                {{ cartCount$ | async }}
+              </span>
+            }
+          </a>
+        }
+        <button (click)="toggleMobileMenu()" class="cursor-pointer text-gray-700 hover:text-green-700">
+          <i class="fa-solid text-2xl" [class.fa-bars]="!isMobileMenuOpen" [class.fa-xmark]="isMobileMenuOpen"></i>
+        </button>
+      </div>
+
+      <!-- Desktop: nav links + right section -->
+      <div class="hidden md:flex md:items-center md:gap-6 flex-1 ml-8">
+
+        <!-- Nav Links -->
+        @if (authType == 'user') {
+          <nav class="flex items-center gap-5">
+            <a routerLink="/home" routerLinkActive="text-green-500" class="text-gray-700 hover:text-green-700 font-medium">Home</a>
+            <a routerLink="/products" routerLinkActive="text-green-500" class="text-gray-700 hover:text-green-700 font-medium">Products</a>
+            <a routerLink="/categories" routerLinkActive="text-green-500" class="text-gray-700 hover:text-green-700 font-medium">Categories</a>
+            <a routerLink="/brands" routerLinkActive="text-green-500" class="text-gray-700 hover:text-green-700 font-medium">Brands</a>
+          </nav>
+        }
+
+        <!-- Spacer -->
+        <div class="flex-1"></div>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-3 text-green-400">
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <!-- Cart -->
+        @if (authType == 'user') {
+          <a routerLink="/cart" routerLinkActive="text-green-500" class="relative text-gray-700 hover:text-green-700 font-medium">
+            <i class="fa-solid fa-cart-shopping mr-1"></i>Cart
+            @if ((cartCount$ | async)! > 0) {
+              <span class="absolute -top-2 -right-4 bg-green-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                {{ cartCount$ | async }}
+              </span>
+            }
+          </a>
+        }
+
+        <!-- Auth Buttons -->
+        <div class="flex items-center gap-2">
+          @if (authType == 'auth') {
+            <a routerLink="/login" class="bg-blue-500 text-white px-4 py-1.5 rounded-lg hover:bg-blue-600 text-sm font-medium">Login</a>
+            <a routerLink="/register" class="bg-green-500 text-white px-4 py-1.5 rounded-lg hover:bg-green-600 text-sm font-medium">Register</a>
+          } @else {
+            <a (click)="logOut()" class="bg-red-600 text-white px-4 py-1.5 rounded-lg hover:bg-red-500 cursor-pointer text-sm font-medium">Logout</a>
+          }
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    @if (isMobileMenuOpen) {
+      <div class="md:hidden mt-3 border-t border-gray-100 pt-4 flex flex-col gap-4">
+
+        <!-- Nav Links -->
+        @if (authType == 'user') {
+          <nav class="flex flex-col gap-3">
+            <a routerLink="/home" routerLinkActive="text-green-500" (click)="toggleMobileMenu()"
+              class="text-gray-700 hover:text-green-700 font-medium py-1">Home</a>
+            <a routerLink="/products" routerLinkActive="text-green-500" (click)="toggleMobileMenu()"
+              class="text-gray-700 hover:text-green-700 font-medium py-1">Products</a>
+            <a routerLink="/categories" routerLinkActive="text-green-500" (click)="toggleMobileMenu()"
+              class="text-gray-700 hover:text-green-700 font-medium py-1">Categories</a>
+            <a routerLink="/brands" routerLinkActive="text-green-500" (click)="toggleMobileMenu()"
+              class="text-gray-700 hover:text-green-700 font-medium py-1">Brands</a>
+          </nav>
+        }
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-4 text-green-400">
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="hover:text-green-600"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <!-- Auth Buttons -->
+        <div class="flex gap-2 pb-2">
+          @if (authType == 'auth') {
+            <a routerLink="/login" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 text-sm font-medium w-full text-center">Login</a>
+            <a routerLink="/register" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 text-sm font-medium w-full text-center">Register</a>
+          } @else {
+            <a (click)="logOut()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-500 cursor-pointer text-sm font-medium w-full text-center">Logout</a>
+          }
+        </div>
+
+      </div>
+    }
+
+  </div>
+</div>

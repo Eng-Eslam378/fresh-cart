@@ -1,0 +1,85 @@
+<div class=" max-w-md mx-auto m-4 border py-10 px-6 rounded-lg shadow text-shadow-red-600" >
+ <h1 class="text-4xl  text-green-600  text-center mb-4">Login</h1>
+
+  <form [formGroup]="authForm" (ngSubmit)="getValues()">
+
+
+
+   
+  <!-- Email -->
+    <div class="relative z-0 w-full mb-10 group">
+    <input
+
+ 
+      type="email"
+     formControlName="email"
+      name="floating_email"
+      id="floating_email"
+      class="block py-2.5 px-0 w-full text-sm text-green-600 bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-600 peer"
+      placeholder=" "
+      autocomplete="off"
+      required
+    />
+        <app-errors-message [control]="authForm.get('email')"></app-errors-message>
+   
+    <label
+      for="floating_email"
+      class="absolute text-sm text-green-600 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-green-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+      Email address
+    </label>
+</div>
+ 
+
+
+  <!-- Password -->
+  <div class="relative z-0 w-full mb-5 group">
+    <input [type]="isShowPassword?'password':'text'"
+     formControlName="password"
+   
+      name="floating_password"
+      id="floating_password"
+      class="block py-2.5 px-0 w-full text-sm text-green-600 bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-600 peer"
+      placeholder=" "
+      autocomplete="new-password"
+      required
+    />
+    <app-errors-message  [control]="authForm.get('password')"></app-errors-message>
+
+    <label
+      for="floating_password"
+      class="absolute text-sm text-green-600 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-green-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+    >
+      Password
+    </label>
+        <button (click)="showPassword()" type="button" class="bg-green-400 rounded-2xl p-2 mt-3">Show Password</button>
+
+  </div>
+  
+
+
+  
+
+  <!-- Register Button -->
+  <button [disabled]="isLoading"
+    type="submit"
+    class="bg-green-600 hover:bg-green-500 w-full cursor-pointer text-white p-2.5 rounded">
+  @if(!isLoading){
+    Login
+  }@else{
+    Loading...
+  }
+  </button>
+
+  <div class="text-right mt-2">
+    <a routerLink="/forgot-password" class="text-sm text-green-600 hover:underline">Forgot Password?</a>
+  </div>
+  
+  @if(errorMassage){
+    <div class="bg-red-100 border my-3 border-red-400 text-red-700 px-4 py-3 rounded relative">
+      {{errorMassage}}
+    </div>
+  }
+
+  </form>
+
+</div>

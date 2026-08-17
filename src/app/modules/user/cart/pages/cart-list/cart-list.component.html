@@ -1,0 +1,40 @@
+
+
+@if(isLoaded){
+
+  @if(cartDetails.numOfCartItems!=0){
+        <div class="container mx-auto  p-7 my-10 bg-gray-100">
+    <h1 class="text-4xl font-bold text-green-600  text-center">Cart List</h1>
+   <div class="flex justify-between mt-3 ">
+    <div>
+       <p class="text-green-600 text-2xl">Total cart price:{{cartDetails.data.totalCartPrice}} EGP</p>
+    </div>
+    <div>
+      <button (click)="clearCart()" class="p-2 cursor-pointer bg-green-600 hover:bg-green-500 hover:text-white rounded">Clear All</button>
+    </div>
+   </div>
+
+  @for(product of cartDetails.data.products; track product._id) {
+  <app-cart-item
+  (updateQty)="updateQuantity($event.id,$event.count)"
+    [product]="product"
+    (removeItem)="removeItem($event)">
+  </app-cart-item>
+  
+}
+<div class="flex justify-between my-7">
+    <button routerLink="/products" class="bg-green-600 rounded cursor-pointer text-white py-2 px-4 hover:bg-green-400 ">Continue Shopping</button>
+    <button [routerLink]="['/address',cartDetails.cartId]" class="bg-blue-600 rounded cursor-pointer text-white py-2 px-4 hover:bg-blue-500 ">Check Out : {{cartDetails.data.totalCartPrice}} EGP</button>
+</div>
+    
+</div>
+  }@else {
+         <h1 class="text-green-600 my-10 text-4xl text-center">Cart Empty...</h1>
+  }
+}@else {
+    <h1 class="text-green-600 my-10 text-4xl text-center">Loading...</h1>
+}
+
+
+
+

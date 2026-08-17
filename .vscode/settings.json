@@ -1,0 +1,27 @@
+{
+    "folder-color.pathColors": [],
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": true
+    },
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "files.associations": {
+        "*.component.html": "html"
+    },
+    "tailwindCSS.validate": true,
+    "tailwindCSS.emmetCompletions": true,
+    "tailwindCSS.classAttributes": [
+        "class",
+        "ngClass"
+    ],
+    "tailwindCSS.includeLanguages": {
+        "typescript": "javascript",
+        "typescriptreact": "javascriptreact"
+    },
+    "tailwindCSS.experimental.configFile": "tailwind.config.js",
+    "tailwindCSS.experimental.classRegex": [
+        ["class\\s*=\\s*\"([^\"]*)\"","class\\s*=\\s*'([^']*)'"],
+        ["ngClass\\s*=\\s*\"([^\"]*)\"","ngClass\\s*=\\s*'([^']*)'"]
+    ]
+}

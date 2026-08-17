@@ -1,0 +1,111 @@
+<form
+  [formGroup]="addressForm"
+  (ngSubmit)="getValues()"
+  class="max-w-md mx-auto  mt-10"
+>
+
+  <!-- Details -->
+  <div class="relative z-0 w-full mb-10 group">
+
+    <textarea
+      type="text"
+      formControlName="details"
+      name="details"
+      id="details"
+      class="block py-2.5 px-0 w-full text-sm text-green-600 bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-600 peer"
+      placeholder=" "
+      autocomplete="off"
+    ></textarea>
+
+    <app-errors-message
+      [control]="addressForm.get('details')">
+    </app-errors-message>
+
+    <label
+      for="details"
+      class="absolute text-sm text-green-600 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-green-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+    >
+      Details
+    </label>
+
+  </div>
+
+
+  <!-- Phone -->
+  <div class="relative z-0 w-full mb-10 group">
+
+    <input
+      type="tel"
+      formControlName="phone"
+      name="phone"
+      id="phone"
+      class="block py-2.5 px-0 w-full text-sm text-green-600 bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-600 peer"
+      placeholder=" "
+      autocomplete="off"
+    />
+
+    <app-errors-message
+      [control]="addressForm.get('phone')">
+    </app-errors-message>
+
+    <label
+      for="phone"
+      class="absolute text-sm text-green-600 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-green-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+    >
+     Your Phone
+    </label>
+
+  </div>
+
+
+  <!-- City -->
+  <div class="relative z-0 w-full mb-10 group">
+
+    <input
+      type="text"
+      formControlName="city"
+      name="city"
+      id="city"
+      class="block py-2.5 px-0 w-full text-sm text-green-600 bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-green-600 peer"
+      placeholder=" "
+      autocomplete="off"
+    />
+
+    <app-errors-message
+      [control]="addressForm.get('city')">
+    </app-errors-message>
+
+    <label
+      for="city"
+      class="absolute text-sm text-green-600 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-green-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+    >
+     Your City
+    </label>
+
+  </div>
+
+
+  <!-- Error Message -->
+  @if (errorMassage) {
+    <div class="text-red-500 text-sm mb-5">
+      {{ errorMassage }}
+    </div>
+  }
+
+
+  <!-- Submit Button -->
+  <button
+    [disabled]="isLoading"
+    type="submit"
+    class="bg-green-600 hover:bg-green-500 disabled:bg-gray-400 w-full cursor-pointer text-white p-2.5 rounded"
+  >
+
+    @if (!isLoading) {
+      Create Order
+    } @else {
+      Loading...
+    }
+
+  </button>
+
+</form>

@@ -1,0 +1,12 @@
+
+ <div class="product p-4 hover:border hover:border-green-600 rounded-2xl ">
+    <img [src]="product.imageCover" class="w-full" alt="">
+    <h4>{{product.category.name}}</h4>
+    <h1 class="font-bold text-2xl line-clamp-1">{{ product.title }}</h1>
+    <div class="flex justify-between my-4 px-3">
+        <span>{{ product.price}} EGP</span>
+        <span><i class="fa-solid fa-star"></i>
+            {{product.ratingsAverage}}</span>
+    </div>
+   
+   </div>
